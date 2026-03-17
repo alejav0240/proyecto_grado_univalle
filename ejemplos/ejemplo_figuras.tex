@@ -1,0 +1,63 @@
+% ============================================================
+% EJEMPLOS DE FIGURAS - FORMATO INSTITUCIONAL
+% Uso sugerido: \input{ejemplos/ejemplo_figuras}
+% ============================================================
+
+% Asegura separador con dos puntos en el caption
+\captionsetup[figure]{name=Figura,labelsep=colon,position=top}
+
+\section{Ejemplo de Figuras}
+
+% Ejemplo 1: figura con marco vacio
+\begin{figure}[htbp]
+  \centering
+  \caption{Descripcion de la figura}
+  % Reemplaza este placeholder por una imagen real:
+  % \includegraphics[width=0.75\linewidth]{figuras/mi_imagen}
+  \fbox{\rule{0pt}{4.5cm}\rule{9cm}{0pt}}
+  \label{fig:ejemplo_1}
+  \fuente{el autor}
+\end{figure}
+
+% Ejemplo 2: segunda figura del mismo capitulo
+\begin{figure}[htbp]
+  \centering
+  \caption{Flujo general del proceso analizado}
+  \fbox{\rule{0pt}{4cm}\rule{8cm}{0pt}}
+  \label{fig:ejemplo_2}
+  \fuente{el autor}
+\end{figure}
+
+% Resultado esperado en el documento:
+% Figura C.N: Descripcion de la figura (arriba)
+% Fuente: el autor (debajo de la figura)
+
+
+
+
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\begin{document}
+	
+	\begin{table}[h]
+		\centering
+		\small
+		\begin{tabularx}{\textwidth}{l X X X X X}
+			\toprule
+			\textbf{Variable} & \textbf{Dimensiones} & \textbf{Indicadores} & \textbf{Escalas} & \textbf{Técnicas} & \textbf{Instrumentos} \\ \midrule
+			\textbf{V1: Determina} & Evaluación co & Nivel de intera & Likert (1--5) & Observación d & Ficha de obser \\ \cmidrule{2-6}
+			& Respuesta a e & Frecuencia de & Razón (frecue & Observación d & Lista de cotejo \\ \cmidrule{2-6}
+			& Análisis de co & Cambios en pa & Ordinal & Observación & Registro de se \\ \midrule
+			\textbf{V2: Tratamier} & Evolución tera & Mejora en hab & Likert (1--5) & Observación & Guía de evalua \\ \cmidrule{2-6}
+			& Desarrollo con & Reducción de & Porcentaje (\% & Observación d & Lista de cotejo \\ \cmidrule{2-6}
+			& Participación & Nivel de partic & Likert (1--5) & Encuesta a ter & Cuestionario e \\ \bottomrule
+		\end{tabularx}
+		\caption{Matriz de Operacionalización de Variables}
+	\end{table}
+	
+\end{document}

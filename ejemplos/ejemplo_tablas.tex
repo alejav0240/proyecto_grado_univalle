@@ -1,0 +1,47 @@
+% ============================================================
+% EJEMPLOS DE TABLAS - FORMATO INSTITUCIONAL
+% Uso sugerido: \input{ejemplos/ejemplo_tablas}
+% ============================================================
+
+% Asegura separador con dos puntos en el caption
+\captionsetup[table]{name=Tabla,labelsep=colon,position=top}
+
+\section{Ejemplo de Tablas}
+
+% Ejemplo 1: tabla simple
+\begin{table}[htbp]
+  \caption{Descripcion de la tabla}
+  \label{tab:ejemplo_1}
+  \centering
+  \singlespacing
+  \begin{tabularx}{0.9\linewidth}{lXc}
+    \toprule
+    \textbf{Campo} & \textbf{Detalle} & \textbf{Valor} \\
+    \midrule
+    Item 1 & Descripcion de ejemplo para la tabla. & 10 \\
+    Item 2 & Otro detalle de ejemplo para el formato. & 25 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{el autor}
+\end{table}
+
+% Ejemplo 2: segunda tabla del mismo capitulo
+\begin{table}[htbp]
+  \caption{Resumen de indicadores del proceso}
+  \label{tab:ejemplo_2}
+  \centering
+  \singlespacing
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Indicador} & \textbf{Antes} & \textbf{Despues} \\
+    \midrule
+    Tiempo promedio (dias) & 8 & 3 \\
+    Solicitudes atendidas & 120 & 165 \\
+    \bottomrule
+  \end{tabular}
+  \fuente{el autor}
+\end{table}
+
+% Resultado esperado en el documento:
+% Tabla C.N: Descripcion de la tabla (arriba)
+% Fuente: el autor (debajo de la tabla)

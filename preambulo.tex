@@ -1,0 +1,265 @@
+% ============================================================
+% PREÁMBULO UNIFICADO — Proyecto de Grado Univalle (APA 7)
+% ============================================================
+
+% ------------------------------------------------------------
+% Codificación e idioma
+% ------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+% ------------------------------------------------------------
+% Fuente Arial (aproximación Helvetica en pdfLaTeX)
+% ------------------------------------------------------------
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ------------------------------------------------------------
+% Geometría (Márgenes institucionales Univalle)
+% ------------------------------------------------------------
+\usepackage[
+letterpaper,
+top=2.5cm,
+bottom=2.5cm,
+left=3cm,
+right=2cm,
+headsep=0.5cm,
+footskip=1cm
+]{geometry}
+
+% ------------------------------------------------------------
+% Interlineado institucional
+% ------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.5}
+
+% ------------------------------------------------------------
+% Párrafos
+% ------------------------------------------------------------
+\usepackage{ragged2e}
+\justifying
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+
+% ------------------------------------------------------------
+% Encabezado (Número arriba a la derecha)
+% ------------------------------------------------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+
+\usepackage{float}
+
+% Estilo principal con número
+\fancypagestyle{conNumero}{
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% plain = igual que conNumero (lo usa \chapter internamente)
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Sin número visible (carátulas)
+\fancypagestyle{sinNumero}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\pagestyle{conNumero}
+
+% ------------------------------------------------------------
+% Gráficos y tablas
+% ------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% Numeración por capítulo
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+
+% ------------------------------------------------------------
+% Captions
+% ------------------------------------------------------------
+\usepackage{caption}
+
+\DeclareCaptionFont{arial11}{\fontsize{11}{13}\selectfont}
+
+\captionsetup{
+font=arial11,
+labelfont=bf,
+justification=centering,
+position=top,
+skip=4pt
+}
+
+% Fuente debajo de figuras/tablas
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\fontsize{10}{12}\selectfont\textit{Fuente: #1}}}
+
+% ------------------------------------------------------------
+% Jerarquía de títulos
+% ------------------------------------------------------------
+\usepackage{titlesec}
+
+% Nivel 1 — CAPITULO I
+\titleformat{\chapter}[display]
+{\centering\fontsize{12}{14}\selectfont\bfseries\setlength{\parskip}{0pt}}
+{CAPÍTULO \Roman{chapter}}
+{2pt}
+{\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+% Nivel 2 — 1.1 TITULO
+\titleformat{\section}
+{\fontsize{11}{13}\selectfont\bfseries}
+{\thesection}{0.5em}{\MakeUppercase}
+
+\titlespacing*{\section}{0pt}{10pt}{1pt}
+
+% Nivel 3
+\titleformat{\subsection}
+{\fontsize{11}{13}\selectfont\bfseries}
+{\thesubsection}{0.5em}{}
+
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+
+% Nivel 4
+\titleformat{\subsubsection}
+{\fontsize{11}{13}\selectfont\itshape}
+{\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% ------------------------------------------------------------
+% Citas largas (>40 palabras)
+% ------------------------------------------------------------
+\usepackage{csquotes}
+
+\SetBlockEnvironment{quote}
+
+\AtBeginEnvironment{quote}{
+\singlespacing
+\small
+}
+
+% ------------------------------------------------------------
+% Bibliografía APA 7
+% ------------------------------------------------------------
+\usepackage[
+style=apa,
+backend=biber,
+sorting=nyt,
+uniquename=false,
+uniquelist=false
+]{biblatex}
+
+\addbibresource{referencias/referencias.bib}
+
+\appto{\bibsetup}{\singlespacing}
+
+% ------------------------------------------------------------
+% ÍNDICE (estilo institucional)
+% ------------------------------------------------------------
+\usepackage{tocloft}
+
+\cftsetpnumwidth{3em}
+\cftsetrmarg{4em}
+
+% Prefijo "CAPÍTULO I" en el índice
+\renewcommand{\cftchappresnum}{CAPÍTULO }
+\renewcommand{\cftchapaftersnum}{.\quad}
+
+% Ancho fijo explícito — suficiente para "CAPÍTULO VIII."
+\setlength{\cftchapnumwidth}{7em}
+
+% custom titulo
+\addto\captionsspanish{%
+  \renewcommand{\contentsname}{ÍNDICE DE CONTENIDO}%
+}
+\renewcommand{\listfigurename}{Índice de Figuras}
+\renewcommand{\listtablename}{Índice de Tablas}
+
+% título centrado
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\large}
+\setlength{\cftaftertoctitleskip}{10pt}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+% mismo estilo para Índice de Figuras y de Cuadros
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\large}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\large}
+\setlength{\cftafterloftitleskip}{10pt}
+\setlength{\cftafterlottitleskip}{10pt}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% puntos
+\renewcommand{\cftdotsep}{1}
+
+% profundidad
+\setcounter{tocdepth}{3}
+
+% capítulos en negrita
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+
+% número de capítulo en romano (también en TOC)
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+% Niveles inferiores al capítulo con numeración arábiga (2.2, 2.2.1, ...)
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% Forzar mayúsculas en el texto del capítulo dentro del TOC
+\makeatletter
+\patchcmd{\@chapter}
+  {\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}}
+  {\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}\MakeUppercase{#1}}}
+  {}{}
+\makeatother
+
+% secciones normales
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+
+% subsecciones cursiva
+\renewcommand{\cftsubsecfont}{\itshape}
+
+% sangrías — ajustadas al nuevo numwidth
+\cftsetindents{chapter}{0em}{7em}
+\cftsetindents{section}{1.5em}{3em}
+\cftsetindents{subsection}{3em}{3em}
+
+% espaciado
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+% ------------------------------------------------------------
+% Hipervínculos
+% ------------------------------------------------------------
+\usepackage[
+hidelinks,
+pdftitle={Proyecto de Grado - Univalle},
+pdfauthor={Autores}
+]{hyperref}
+
+% ------------------------------------------------------------
+% Utilidades (solo desarrollo)
+% ------------------------------------------------------------
+\usepackage{etoolbox}
+\usepackage{lipsum}

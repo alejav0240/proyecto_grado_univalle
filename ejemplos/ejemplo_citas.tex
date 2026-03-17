@@ -1,0 +1,75 @@
+% ============================================================
+% EJEMPLOS DE CITAS - FORMATO APA (biblatex)
+% Uso sugerido: \input{ejemplos/ejemplo_citas}
+% ============================================================
+
+\section{Ejemplo de Citas}
+
+\subsection{Resumen por Categoria y Tipo}
+
+\begin{table}[htbp]
+  \caption{Tipos de cita y reglas clave}
+  \label{tab:tipos_cita}
+  \centering
+  \singlespacing
+  \begin{tabularx}{0.98\linewidth}{l l X X}
+    \toprule
+    \textbf{Categoria} & \textbf{Tipo de Cita} & \textbf{Formato y Reglas Clave} & \textbf{Inclusion de Datos} \\
+    \midrule
+    Por enfoque & Narrativa & El autor es parte del texto: Segun Autor (2023)... & Autor fuera de parentesis, anio dentro. \\
+    Por enfoque & Parentetica & El autor no se menciona en la frase: (Autor, 2023). & Autor y anio dentro del parentesis. \\
+    Por extension & Textual corta & Menos de 40 palabras; va entre comillas dentro del parrafo. & Autor, anio y pagina (p.). \\
+    Por extension & Textual larga & 40 palabras o mas; en bloque aparte, con sangria y sin comillas. & Autor, anio y pagina (p.). \\
+    Por redaccion & Indirecta (parafrasis) & Explica la idea con tus palabras; no lleva comillas. & Autor y anio (pagina opcional). \\
+    Por origen & Multiples fuentes & Varias obras apoyan la misma idea: (Autor A, 2020; Autor B, 2022). & Autores separados por punto y coma (;). \\
+    Por origen & Recurso en linea & Sitios web o documentacion tecnica sin paginacion fisica. & Autor, anio, seccion o numero de parrafo. \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{el autor}
+\end{table}
+
+\subsection{Por Enfoque: Narrativa}
+\textcite{autor2021} indica que la calidad del software mejora cuando existe
+una adecuada gestion de requerimientos y validacion continua.
+
+\subsection{Por Enfoque: Parentetica}
+La transformacion digital institucional incrementa la eficiencia operativa
+\parencite{otrautor2022}.
+
+\subsection{3 o Mas Autores: Narrativa y Parentetica}
+\textbf{Narrativa:} \textcite{goodfellow2016} sostienen que los modelos de
+aprendizaje profundo permiten identificar representaciones jerarquicas de los
+datos.
+
+\textbf{Parentetica:} El reconocimiento de patrones complejos puede abordarse
+con redes neuronales profundas \parencite{goodfellow2016}.
+
+\subsection{Por Extension: Textual Corta}
+En este contexto, "la ingenieria de requisitos es esencial para
+reducir retrabajos en el desarrollo" \parencite[p. 112]{pressman2020}.
+
+\subsection{Por Extension: Textual Larga}
+\textcite{sommerville2016} plantea lo siguiente:
+
+\begin{quote}
+  Los requisitos evolucionan durante el ciclo de vida del sistema a medida que
+  los usuarios comprenden mejor sus necesidades y la organizacion redefine sus
+  prioridades. Por eso, su gestion debe ser iterativa, verificable y
+  permanentemente alineada con los objetivos institucionales.
+\end{quote}
+\parencite[p. 84]{sommerville2016}.
+
+\subsection{Por Redaccion: Indirecta (Parafrasis)}
+La mejora de procesos requiere ciclos de aprendizaje organizacional y
+retroalimentacion continua para sostener resultados en el tiempo
+\parencite{nonaka1995}.
+
+\subsection{Por Origen: Multiples Fuentes}
+La literatura coincide en que la mejora continua y el aprendizaje
+organizacional fortalecen la calidad de los procesos
+\parencite{boehm1988,nonaka1995,pmbok2021}.
+
+\subsection{Por Origen: Recurso en Linea}
+Segun reportes internacionales recientes, la madurez en gestion de proyectos
+se relaciona con mejores resultados de negocio
+\parencite[seccion "Project performance"]{referencia2022}.

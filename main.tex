@@ -1,0 +1,107 @@
+% ============================================================
+%  MAIN.TEX — Proyecto de Grado Univalle
+%  Este archivo solo orquesta el orden del documento.
+%  NO escribir contenido aquí.
+% ============================================================
+\documentclass[12pt, oneside]{book}
+
+\input{preambulo}
+
+\begin{document}
+
+% ============================================================
+%  FRONTMATTER (sin numeración)
+% ============================================================
+\pagestyle{sinNumero}
+\pagenumbering{gobble}
+
+\input{frontmatter/caratula}
+%\input{frontmatter/dedicatoria}
+%\input{frontmatter/agradecimientos}
+%\input{frontmatter/resumen}
+%\input{frontmatter/abstract}
+\input{frontmatter/indice}
+
+% ============================================================
+%  Ejemplos
+% ============================================================
+
+%\input{ejemplos/ejemplo_citas.tex}
+%\input{ejemplos/ejemplo_figuras.tex}
+%\input{ejemplos/ejemplo_tablas.tex}
+
+
+% ============================================================
+%  CUERPO (numeración arábiga)
+% ============================================================
+\pagenumbering{arabic}
+
+% --- Capítulo I: Introducción ---
+\clearpage
+\pagestyle{sinNumero}
+\hypersetup{pageanchor=false}
+\input{capitulos/1_caratula}
+\addtocounter{page}{-1}
+\pagestyle{conNumero}
+\hypersetup{pageanchor=true}
+\setcounter{page}{0}
+\input{capitulos/1_marco_introductorio}
+
+% --- Capítulo II: Marco Teórico ---
+%\clearpage
+%\pagestyle{sinNumero}
+%\hypersetup{pageanchor=false}
+%\input{capitulos/2_caratula}
+%\addtocounter{page}{-1}
+%\pagestyle{conNumero}
+%\hypersetup{pageanchor=true}
+%\input{capitulos/2_marco_teorico}
+
+% --- Capítulo III: Metodología ---
+%\clearpage
+%\pagestyle{sinNumero}
+%\hypersetup{pageanchor=false}
+%\input{capitulos/3_caratula}
+%\addtocounter{page}{-1}
+%\pagestyle{conNumero}
+%\hypersetup{pageanchor=true}
+%\input{capitulos/3_ingenieria_del_proyecto}
+
+% --- Capítulo IV: Resultados ---
+%\clearpage
+%\pagestyle{sinNumero}
+%\hypersetup{pageanchor=false}
+%\input{capitulos/4_caratula}
+%\addtocounter{page}{-1}
+%\pagestyle{conNumero}
+%\hypersetup{pageanchor=true}
+%\input{capitulos/4_marco_practico}
+%
+% --- Capítulo V: Conclusiones ---
+%\clearpage
+%\pagestyle{sinNumero}
+%\hypersetup{pageanchor=false}
+%\input{capitulos/5_caratula}
+%\addtocounter{page}{-1}
+%\pagestyle{conNumero}
+%\hypersetup{pageanchor=true}
+%\input{capitulos/5_conclusiones}
+%
+% ============================================================
+%  REFERENCIAS
+% ============================================================
+%\pagestyle{conNumero}
+%\printbibliography[title={REFERENCIAS BIBLIOGRÁFICAS}]
+%
+% ============================================================
+%  ANEXOS
+% ============================================================
+%\clearpage
+%\pagestyle{sinNumero}
+%\input{anexos/caratula_apendices}
+%
+%\clearpage
+%\pagestyle{conNumero}
+%\input{anexos/indice_apendices}
+%
+\end{document}
